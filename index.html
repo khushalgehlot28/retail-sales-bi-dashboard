@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retail Sales BI Dashboard — Sample Data Demo</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>Retail Sales BI Dashboard</h1>
+    <p class="subtitle">Fictional sample data (240 orders, 2025) — demo only, not real sales.</p>
+  </div>
+  <span class="badge">Sample data</span>
+</header>
+
+<main>
+  <section class="filters card" aria-label="Filters">
+    <label>Region
+      <select id="filter-region"><option value="All">All regions</option></select>
+    </label>
+    <label>Category
+      <select id="filter-category"><option value="All">All categories</option></select>
+    </label>
+    <label>Month
+      <select id="filter-month"><option value="All">All months</option></select>
+    </label>
+    <label>From
+      <input type="date" id="filter-from">
+    </label>
+    <label>To
+      <input type="date" id="filter-to">
+    </label>
+    <button id="filter-reset" type="button">Reset filters</button>
+    <p id="filter-status" class="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="kpis" aria-label="Key performance indicators">
+    <article class="card kpi"><h2>Total revenue</h2><p id="kpi-revenue">—</p></article>
+    <article class="card kpi"><h2>Orders</h2><p id="kpi-orders">—</p></article>
+    <article class="card kpi"><h2>Avg order value</h2><p id="kpi-aov">—</p></article>
+    <article class="card kpi"><h2>Top category</h2><p id="kpi-category">—</p></article>
+    <article class="card kpi"><h2>Top region</h2><p id="kpi-region">—</p></article>
+  </section>
+
+  <section class="charts">
+    <article class="card"><h2>Revenue by category</h2><div id="chart-category"></div></article>
+    <article class="card"><h2>Monthly revenue trend</h2><div id="chart-trend"></div></article>
+    <article class="card chart-wide"><h2>Revenue share by region</h2><div id="chart-region"></div></article>
+  </section>
+
+  <section class="card" aria-label="Orders table">
+    <h2>Orders <span id="table-count" class="muted"></span></h2>
+    <p class="muted">Click a column heading to sort. Showing up to 50 rows.</p>
+    <div class="table-wrap">
+      <table id="orders-table">
+        <thead><tr>
+          <th><button type="button" data-sort="id">Order</button></th>
+          <th><button type="button" data-sort="date">Date</button></th>
+          <th><button type="button" data-sort="region">Region</button></th>
+          <th><button type="button" data-sort="category">Category</button></th>
+          <th><button type="button" data-sort="product">Product</button></th>
+          <th><button type="button" data-sort="quantity">Qty</button></th>
+          <th><button type="button" data-sort="revenue">Revenue</button></th>
+          <th><button type="button" data-sort="channel">Channel</button></th>
+        </tr></thead>
+        <tbody id="orders-body"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer><p>Built with vanilla HTML/CSS/JS + inline SVG charts. No build step, no CDN, no network calls.</p></footer>
+
+<script src="src/data.js"></script>
+<script src="src/analytics.js"></script>
+<script src="src/charts.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>

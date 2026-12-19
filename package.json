@@ -1,0 +1,14 @@
+{
+  "description": "Responsive retail sales BI dashboard in vanilla HTML/CSS/JS with SVG charts and tested aggregation logic. Fictional sample data.",
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "name": "retail-sales-bi-dashboard",
+  "private": true,
+  "scripts": {
+    "generate-data": "node scripts/generate-data.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "version": "1.0.0"
+}
